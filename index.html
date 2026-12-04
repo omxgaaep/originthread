@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OriginThread · Your Ancestry Results</title>
+<style>
+  :root{--ink:#1d2a33;--muted:#6b7a86;--line:#e6ebef;--bg:#f6f8f9;--accent:#0f7c74;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:#fff;border-bottom:1px solid var(--line);padding:14px 32px;display:flex;align-items:center;justify-content:space-between}
+  .logo{font-weight:700;font-size:20px;letter-spacing:-.3px;display:flex;align-items:center;gap:8px}
+  .logo span{color:var(--accent)}
+  .logo svg{width:26px;height:26px}
+  nav a{color:var(--muted);text-decoration:none;font-size:14px;margin-left:22px}
+  nav a.on{color:var(--ink);font-weight:600;border-bottom:2px solid var(--accent);padding-bottom:14px}
+  .avatar{width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;display:inline-grid;place-items:center;font-size:13px;font-weight:600;margin-left:22px;vertical-align:middle}
+  main{max-width:1080px;margin:0 auto;padding:32px}
+  .hero{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:24px}
+  .hero h1{font-size:28px;letter-spacing:-.5px}
+  .hero p{color:var(--muted);font-size:14px}
+  .badge{font-size:12px;background:#e3f3f1;color:var(--accent);padding:4px 10px;border-radius:20px;font-weight:600}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:28px;margin-bottom:22px}
+  .card h2{font-size:18px;margin-bottom:4px}
+  .card .sub{color:var(--muted);font-size:13px;margin-bottom:20px}
+  .estimate{display:grid;grid-template-columns:260px 1fr;gap:40px;align-items:center}
+  .donut{position:relative;width:240px;height:240px}
+  .donut .center{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+  .donut .center b{font-size:30px;display:block}
+  .donut .center small{color:var(--muted);font-size:12px}
+  .region{display:grid;grid-template-columns:14px 1fr 52px;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+  .region:last-child{border-bottom:none}
+  .dot{width:12px;height:12px;border-radius:50%}
+  .rname{font-weight:600;font-size:15px}
+  .rdesc{color:var(--muted);font-size:12px}
+  .bar{height:5px;background:var(--line);border-radius:3px;margin-top:6px;overflow:hidden}
+  .bar i{display:block;height:100%}
+  .pct{text-align:right;font-weight:700;font-size:16px}
+  .range{display:block;color:var(--muted);font-size:11px;font-weight:400}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .comm{display:flex;gap:14px;padding:14px;border:1px solid var(--line);border-radius:10px;margin-bottom:12px}
+  .comm .ic{width:42px;height:42px;border-radius:10px;background:#e3f3f1;display:grid;place-items:center;flex-shrink:0;color:var(--accent);font-weight:700}
+  .comm b{font-size:14px}
+  .comm p{font-size:12px;color:var(--muted)}
+  .conf{font-size:11px;color:var(--accent);font-weight:600;margin-top:4px}
+  .timeline{position:relative;padding-left:26px}
+  .timeline:before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .t{position:relative;margin-bottom:20px}
+  .t:before{content:"";position:absolute;left:-24px;top:5px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--accent)}
+  .t .yr{font-size:12px;color:var(--accent);font-weight:700}
+  .t b{display:block;font-size:14px}
+  .t p{font-size:12px;color:var(--muted)}
+  .match{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .match:last-child{border-bottom:none}
+  .mav{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:600}
+  .match .info{flex:1}
+  .match b{font-size:14px}
+  .match p{font-size:12px;color:var(--muted)}
+  .cm{font-size:12px;color:var(--muted);text-align:right}
+  footer{text-align:center;color:#a3aeb7;font-size:11px;padding:20px 0 36px}
+  #landing{position:fixed;inset:0;z-index:10;background:linear-gradient(160deg,#0b5f59,#0f7c74 55%,#2fa69a);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .6s,visibility .6s}
+  #landing.gone{opacity:0;visibility:hidden}
+  #landing .llogo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:700;margin-bottom:56px;opacity:.95}
+  #landing .llogo svg{width:30px;height:30px}
+  #landing .kit{font-size:12px;letter-spacing:2px;text-transform:uppercase;opacity:.75;margin-bottom:14px}
+  #landing h1{font-size:44px;letter-spacing:-1px;line-height:1.15;margin-bottom:14px}
+  #landing p{font-size:16px;opacity:.85;max-width:420px;margin-bottom:38px}
+  #landing button{font:inherit;font-size:16px;font-weight:600;color:#0f7c74;background:#fff;border:none;border-radius:40px;padding:15px 46px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.18);transition:transform .15s}
+  #landing button:hover{transform:translateY(-2px)}
+  #landing .meta{position:absolute;bottom:26px;font-size:12px;opacity:.6}
+  body.locked{overflow:hidden}
+  @media(max-width:760px){.estimate,.grid2{grid-template-columns:1fr}.donut{margin:0 auto}nav{display:none}}
+</style>
+</head>
+<body class="locked">
+<div id="landing">
+  <div class="llogo">
+    <svg viewBox="0 0 26 26" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M7 3c0 7 12 7 12 13s-12 6-12 7"/><path d="M19 3c0 7-12 7-12 13s12 6 12 7"/><path d="M9 8h8M9 18h8"/></svg>
+    OriginThread
+  </div>
+  <div class="kit">Kit OT-48219-MU · Analysis complete</div>
+  <h1>Badir, your results<br>are ready.</h1>
+  <p>We've finished analysing your DNA. Find out where your ancestors came from.</p>
+  <button onclick="document.getElementById('landing').classList.add('gone');document.body.classList.remove('locked');window.scrollTo(0,0)">Open my results</button>
+  <div class="meta">Processed 2 December 2026</div>
+</div>
+<header>
+  <div class="logo">
+    <svg viewBox="0 0 26 26" fill="none" stroke="#0f7c74" stroke-width="2.2" stroke-linecap="round"><path d="M7 3c0 7 12 7 12 13s-12 6-12 7"/><path d="M19 3c0 7-12 7-12 13s12 6 12 7"/><path d="M9 8h8M9 18h8"/></svg>
+    Origin<span>Thread</span>
+  </div>
+  <nav>
+    <a href="#" class="on">Ancestry</a><a href="#">DNA Matches</a><a href="#">Family Tree</a><a href="#">Traits</a>
+    <span class="avatar" id="initials">B</span>
+  </nav>
+</header>
+
+<main>
+  <div class="hero">
+    <div>
+      <p>Ancestry Composition · Updated 2 December 2026</p>
+      <h1><span id="name">Badir</span>'s Ethnicity Estimate</h1>
+    </div>
+    <span class="badge">Reference panel v6.2</span>
+  </div>
+
+  <div class="card">
+    <h2>Your ethnicity estimate</h2>
+    <div class="sub">Based on comparison with 74 reference populations and 2,140 regions</div>
+    <div class="estimate">
+      <div class="donut">
+        <svg id="donut" viewBox="0 0 240 240" width="240" height="240"></svg>
+        <div class="center"><div><b>7</b><small>regions detected</small></div></div>
+      </div>
+      <div id="regions"></div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>Genetic communities</h2>
+      <div class="sub">Groups of people who share DNA because their ancestors lived in the same place</div>
+      <div class="comm"><div class="ic">MU</div><div><b>Muslim Indo-Mauritians of Port Louis</b><p>A community centred on Plaine Verte and Vallée Pitot, with roots in Bengal, Bihar and Gujarat.</p><div class="conf">Very likely</div></div></div>
+      <div class="comm"><div class="ic">BD</div><div><b>Bengali Muslims of Sylhet &amp; Chittagong</b><p>A seafaring region with a long history of migration across the Indian Ocean.</p><div class="conf">Very likely</div></div></div>
+      <div class="comm"><div class="ic">GJ</div><div><b>Surtee &amp; Memon traders, Gujarat</b><p>Muslim merchant families who settled in Port Louis from the early 1800s.</p><div class="conf">Possible</div></div></div>
+    </div>
+
+    <div class="card">
+      <h2>Your ancestral journey</h2>
+      <div class="sub">Estimated migration path of your recent ancestors</div>
+      <div class="timeline">
+        <div class="t"><span class="yr">1700s – 1800s</span><b>Sylhet, Chittagong &amp; East Bengal</b><p>Most ancestors lived in present-day Bangladesh, with some in Bihar.</p></div>
+        <div class="t"><span class="yr">1840 – 1900</span><b>Departed from Calcutta</b><p>Probably among the roughly 450,000 indentured workers sent to Mauritius.</p></div>
+        <div class="t"><span class="yr">1850 – 1920</span><b>Arrival at Aapravasi Ghat, Port Louis</b><p>Settled around Plaine Verte, close to the Jummah Mosque on Royal Street.</p></div>
+        <div class="t"><span class="yr">1900s</span><b>Mauritius</b><p>Several generations born on the island, mainly in Port Louis.</p></div>
+        <div class="t"><span class="yr">2000s</span><b>Western Australia</b><p>Recent migration to Perth.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Closest DNA matches</h2>
+    <div class="sub">4 of 312 matches shown</div>
+    <div class="match"><div class="mav" style="background:#0f7c74">RD</div><div class="info"><b>R. D.</b><p>Port Louis, Mauritius · 1st–2nd cousin</p></div><div class="cm">612 cM<br>across 24 segments</div></div>
+    <div class="match"><div class="mav" style="background:#c0793b">SH</div><div class="info"><b>S. H.</b><p>Sylhet, Bangladesh · 3rd–4th cousin</p></div><div class="cm">94 cM<br>across 7 segments</div></div>
+    <div class="match"><div class="mav" style="background:#5865b0">MA</div><div class="info"><b>M. A.</b><p>Chittagong, Bangladesh · 3rd–5th cousin</p></div><div class="cm">61 cM<br>across 5 segments</div></div>
+    <div class="match"><div class="mav" style="background:#9a4f7b">NR</div><div class="info"><b>N. R.</b><p>Plaine Verte, Mauritius · 4th–6th cousin</p></div><div class="cm">38 cM<br>across 3 segments</div></div>
+  </div>
+
+  <footer>© 2026 OriginThread · Novelty page, not a real DNA test result</footer>
+</main>
+
+<script>
+const data=[
+  ["Bengal & Bangladesh","Sylhet, Chittagong, Dhaka",38,"33–43","#0f7c74"],
+  ["Northern India","Bihar, Uttar Pradesh",30,"25–35","#2fa69a"],
+  ["Gujarat & Western India","Surat, Kutch",11,"7–15","#c0793b"],
+  ["Southern India","Tamil Nadu",7,"3–10","#e0a96d"],
+  ["East Africa & Madagascar","Indian Ocean coast",6,"2–9","#5865b0"],
+  ["Persia & Central Asia","Iranian Plateau",4,"0–7","#8f98d6"],
+  ["France","Western Europe",4,"0–6","#9a4f7b"]
+];
+const svg=document.getElementById("donut"),R=95,C=2*Math.PI*R;let off=0;
+data.forEach(d=>{const c=document.createElementNS("http://www.w3.org/2000/svg","circle");
+  c.setAttribute("cx",120);c.setAttribute("cy",120);c.setAttribute("r",R);c.setAttribute("fill","none");
+  c.setAttribute("stroke",d[4]);c.setAttribute("stroke-width",30);
+  const len=C*d[2]/100;c.setAttribute("stroke-dasharray",(len-2)+" "+(C-len+2));
+  c.setAttribute("stroke-dashoffset",-off);c.setAttribute("transform","rotate(-90 120 120)");svg.appendChild(c);off+=len;});
+document.getElementById("regions").innerHTML=data.map(d=>`
+  <div class="region"><span class="dot" style="background:${d[4]}"></span>
+  <div><div class="rname">${d[0]}</div><div class="rdesc">${d[1]}</div><div class="bar"><i style="width:${d[2]/0.38*0.9}%;background:${d[4]}"></i></div></div>
+  <div class="pct">${d[2]}%<span class="range">${d[3]}%</span></div></div>`).join("");
+const n=document.getElementById("name").textContent.trim();document.getElementById("initials").textContent=n[0].toUpperCase();
+</script>
+</body>
+</html>
