@@ -154,12 +154,12 @@
 
 <script>
 const data=[
-  ["Bengal & Bangladesh","Sylhet, Chittagong, Dhaka",28,"23–33","#0f7c74"],
-  ["Northern India","Bihar, Uttar Pradesh",18,"14–23","#2fa69a"],
-  ["East Africa & Madagascar","Mozambique, Madagascar, Swahili Coast",18,"14–22","#c0793b"],
-  ["Arabian Peninsula","Yemen, Oman, Hadhramaut",14,"10–18","#e0a96d"],
+  ["Bengal & Bangladesh","Sylhet, Chittagong, Dhaka",22,"18–26","#0f7c74"],
+  ["East Africa & Madagascar","Mozambique, Madagascar, Swahili Coast",20,"16–24","#c0793b"],
+  ["Northern India","Bihar, Uttar Pradesh",18,"14–22","#2fa69a"],
+  ["Arabian Peninsula","Yemen, Oman, Hadhramaut",17,"13–21","#e0a96d"],
   ["Gujarat & Western India","Surat, Kutch",8,"5–12","#5865b0"],
-  ["France","Western Europe",6,"3–9","#8f98d6"],
+  ["France","Western Europe",7,"4–10","#8f98d6"],
   ["Southern India","Tamil Nadu",4,"1–7","#9a4f7b"],
   ["Persia & Central Asia","Iranian Plateau",4,"0–7","#c9a3bd"]
 ];
@@ -171,7 +171,7 @@ data.forEach(d=>{const c=document.createElementNS("http://www.w3.org/2000/svg","
   c.setAttribute("stroke-dashoffset",-off);c.setAttribute("transform","rotate(-90 120 120)");svg.appendChild(c);off+=len;});
 document.getElementById("regions").innerHTML=data.map(d=>`
   <div class="region"><span class="dot" style="background:${d[4]}"></span>
-  <div><div class="rname">${d[0]}</div><div class="rdesc">${d[1]}</div><div class="bar"><i style="width:${d[2]/0.28*0.9}%;background:${d[4]}"></i></div></div>
+  <div><div class="rname">${d[0]}</div><div class="rdesc">${d[1]}</div><div class="bar"><i style="width:${d[2]/0.22*0.9}%;background:${d[4]}"></i></div></div>
   <div class="pct">${d[2]}%<span class="range">${d[3]}%</span></div></div>`).join("");
 const n=document.getElementById("name").textContent.trim();document.getElementById("initials").textContent=n[0].toUpperCase();
 </script>
